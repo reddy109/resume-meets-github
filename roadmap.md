@@ -1,0 +1,3 @@
+- [x] Add detailed case study pages for featured projects using verified GitHub/resume information.
+- [ ] Replace phone number display with a validated contact form that emails the owner.
+- [ ] Verify all case study pages and contact form behavior; confirm build status.

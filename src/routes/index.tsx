@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import resume from "@/assets/resume.pdf.asset.json";
 import salesSavvy from "@/assets/sales-savvy.jpg";
+import { ContactForm } from "@/components/ContactForm";
+import { projects as caseStudies } from "@/lib/projects";
 
 const TITLE = "Hemanth Kumar Reddy K — QA Engineer · Java Full Stack · Cybersecurity";
 const DESC =
@@ -58,13 +60,6 @@ const experience = [
       "Automated repetitive security analysis with Python scripts.",
     ],
   },
-];
-
-const projects = [
-  { name: "LearnSphere LMS", stack: "Spring Boot · Angular · MySQL", desc: "Multi-role LMS with RBAC for Admin, Trainer and Student.", url: `${GH}/LearnSphere_FullStack_LMS` },
-  { name: "Webcam Security Tool", stack: "Python · Tkinter · SMTP · Registry", desc: "Blocks webcam spyware with registry control and email OTP.", url: `${GH}/Webcam-Security-Tool` },
-  { name: "Employee Management System", stack: "Java Swing · Hibernate · MySQL", desc: "Desktop CRUD system for employee records.", url: `${GH}/EmployeeManagementSystem` },
-  { name: "ResultHub", stack: "TypeScript · React", desc: "Front-end for browsing and checking academic results.", url: `${GH}/ResultHub-Frontend` },
 ];
 
 const skills: [string, string[]][] = [
@@ -166,11 +161,10 @@ function Index() {
           ))}
 
           {/* featured */}
-          <a
+          <Link
             id="projects"
-            href={`${GH}/Sales-Savvy`}
-            target="_blank"
-            rel="noreferrer"
+            to="/projects/$slug"
+            params={{ slug: "sales-savvy" }}
             className="glass group flex scroll-mt-8 flex-col justify-between rounded-3xl p-7 transition hover:bg-secondary md:col-span-4 md:row-span-2"
           >
             <div>
@@ -193,18 +187,18 @@ function Index() {
               loading="lazy"
               className="mt-6 aspect-video w-full rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-border transition group-hover:scale-[1.01]"
             />
-          </a>
+          </Link>
 
           {/* project list */}
           <div className="glass flex flex-col rounded-3xl p-7 md:col-span-2 md:row-span-2">
             <div className="mb-5"><Label>Selected work</Label></div>
             <div className="flex flex-col gap-5">
-              {projects.map((p) => (
-                <a key={p.name} href={p.url} target="_blank" rel="noreferrer" className="group">
-                  <div className="text-sm font-semibold text-foreground transition group-hover:text-accent">{p.name} ↗</div>
-                  <div className="mt-1 text-xs leading-relaxed text-muted-foreground">{p.desc}</div>
-                  <div className="mt-1 font-mono text-[11px] text-foreground/45">{p.stack}</div>
-                </a>
+              {caseStudies.filter((p) => p.slug !== "sales-savvy").map((p) => (
+                <Link key={p.slug} to="/projects/$slug" params={{ slug: p.slug }} className="group">
+                  <div className="text-sm font-semibold text-foreground transition group-hover:text-accent">{p.name} →</div>
+                  <div className="mt-1 text-xs leading-relaxed text-muted-foreground">{p.tagline}</div>
+                  <div className="mt-1 font-mono text-[11px] text-foreground/45">{p.stack.slice(0, 3).join(" · ")}</div>
+                </Link>
               ))}
             </div>
             <a href={GH} target="_blank" rel="noreferrer" className="mt-auto pt-6 text-sm font-semibold text-primary hover:text-accent">
@@ -262,16 +256,18 @@ function Index() {
           </div>
 
           {/* cta */}
-          <div id="contact" className="glass flex scroll-mt-8 flex-col items-center justify-between gap-6 rounded-3xl p-8 sm:flex-row md:col-span-6">
-            <div>
-              <h3 className="text-2xl font-extrabold tracking-tight">Let's build something that actually works.</h3>
-              <p className="mt-1 text-muted-foreground">
-                <a href={`mailto:${EMAIL}`} className="hover:text-accent">{EMAIL}</a> · +91 82174 58164
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <a href={GH} target="_blank" rel="noreferrer" className={btnPrimary}>View GitHub</a>
-              <a href={LI} target="_blank" rel="noreferrer" className={btnGlass}>LinkedIn</a>
+          <div id="contact" className="glass scroll-mt-8 rounded-3xl p-8 md:col-span-6">
+            <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr]">
+              <div>
+                <Label>Contact</Label>
+                <h3 className="mt-3 text-2xl font-extrabold tracking-tight">Let's build something that actually works.</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Send a note about a role, project, or collaboration. Your phone number stays private.</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={GH} target="_blank" rel="noreferrer" className={btnPrimary}>View GitHub</a>
+                  <a href={LI} target="_blank" rel="noreferrer" className={btnGlass}>LinkedIn</a>
+                </div>
+              </div>
+              <ContactForm />
             </div>
           </div>
         </div>
