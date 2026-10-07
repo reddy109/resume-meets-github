@@ -1,3 +1,4 @@
 - [x] Add detailed case study pages for featured projects using verified GitHub/resume information.
-- [ ] Replace phone number display with a validated contact form that emails the owner.
-- [ ] Verify all case study pages and contact form behavior; confirm build status.
+- [x] Replace public phone-number display with a validated contact form; remove the number from the downloadable resume.
+- [x] Verify the case study pages, contact form validation, and preview build.
+- [ ] Enable direct website-to-email delivery after the owner configures a sender domain they own.
